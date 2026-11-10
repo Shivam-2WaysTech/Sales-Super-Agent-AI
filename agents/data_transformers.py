@@ -51,7 +51,11 @@ def transform_email_event(email_data: Dict[str, Any]) -> Dict[str, Any]:
             "reply_status": email_data.get("reply_status", "pending"),
             "engagement": {
                 "opened": bool(email_data.get("opened", False)),
-                "replied": bool(email_data.get("replied_time") is not None),
+                "replied": bool(
+                    email_data.get("replied_time") is not None
+                    or email_data.get("reply_status") == "replied"
+                    or email_data.get("replied") is True
+                ),
                 "engagement_score": float(email_data.get("engagement_score", 0))
             }
         }

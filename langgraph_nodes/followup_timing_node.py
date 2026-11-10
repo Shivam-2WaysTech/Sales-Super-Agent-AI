@@ -184,7 +184,7 @@ def generate_strategy(state: Dict[str, Any], llm=None, prompt_templates=None) ->
     print(f"Input context to LLM: {json.dumps(context, indent=2)}")
     
     # Validate context
-    if not all(context.values()):
+    if any(value is None for value in context.values()):
         return {**state, "error": "Missing required context"}
     
     try:

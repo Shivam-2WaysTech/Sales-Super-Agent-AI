@@ -34,13 +34,18 @@ class EmailStrategyAgent:
         # Convert emails to list format
         emails_list = []
         for _, row in self.email_data.iterrows():
+            reply_val = row.get("reply_status", row.get("replied", False))
+            is_replied = (
+                reply_val is True
+                or str(reply_val).strip().lower() in ("replied", "true", "1")
+            )
             email = {
                 "email_id": str(row.get("email_id", "")),
                 "subject": str(row.get("subject", "")),
                 "email_text": str(row.get("email_text", "")),
                 "stage": str(row.get("stage", "")),
                 "opened": bool(row.get("opened", False)),
-                "reply_status": bool(row.get("replied", False)),
+                "reply_status": is_replied,
                 "sentiment": str(row.get("sentiment", "")),
                 "engagement_score": float(row.get("engagement_score", 0))
             }

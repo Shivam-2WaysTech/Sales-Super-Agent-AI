@@ -23,7 +23,7 @@ class LeadResearchAgent:
                 self.sales_pipeline = pd.read_csv(sales_path)
                 print(f"Loaded sales data shape: {self.sales_pipeline.shape}")
                 print(f"Sales data columns: {self.sales_pipeline.columns.tolist()}")
-            except:
+            except Exception:
                 print("Sales pipeline data unavailable or could not be loaded")
     
     def _validate_data(self):

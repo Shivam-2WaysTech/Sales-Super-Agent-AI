@@ -153,11 +153,16 @@ def generate_insights(state, llm=None, prompt_templates=None):
     medium_intent = state["intent_segments"]["medium_intent"]
     
     # Get statistics
+    scored_leads = state.get("scored_leads", [])
     analysis_data = {
-        "total_leads": len(state["scored_leads"]),
+        "total_leads": len(scored_leads),
         "high_intent_count": len(high_intent),
         "medium_intent_count": len(medium_intent),
-        "avg_intent_score": sum(l["intent_score"] for l in state["scored_leads"]) / len(state["scored_leads"]),
+        "avg_intent_score": (
+            sum(l["intent_score"] for l in scored_leads) / len(scored_leads)
+            if scored_leads
+            else 0.0
+        ),
         "top_signals": [
             signal for lead in high_intent + medium_intent[:10]
             for signal in lead["qualification_signals"]

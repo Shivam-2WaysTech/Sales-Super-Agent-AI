@@ -43,21 +43,29 @@ class IntentQualifierAgent:
                 "lead_id": str(row.get("lead_id", "")),
                 "company": str(row.get("company", "")),
                 "title": str(row.get("title", "")),
-                "industry": str(row.get("industry", "")),
-                "website_visits": int(row.get("website_visits", 0)),
-                "content_downloads": int(row.get("content_downloads", 0))
+                "industry": str(row.get("industry", "Unknown")),
+                "visits": int(row.get("visits", row.get("website_visits", 0)) or 0),
+                "time_on_site": float(row.get("time_on_site", 0.0) or 0.0),
+                "pages_per_visit": float(row.get("pages_per_visit", 0.0) or 0.0),
+                "converted": bool(row.get("converted", False)),
+                "website_visits": int(row.get("website_visits", row.get("visits", 0)) or 0),
+                "content_downloads": int(row.get("content_downloads", 0) or 0)
             }
             leads_list.append(lead)
         
         # Convert emails to list format
         emails_list = []
         for _, row in self.email_data.iterrows():
+            reply_status = row.get("reply_status")
+            replied = bool(row.get("replied", False)) or (reply_status == "replied")
             email = {
                 "email_id": str(row.get("email_id", "")),
                 "lead_id": str(row.get("lead_id", "")),
                 "opened": bool(row.get("opened", False)),
-                "replied": bool(row.get("replied", False)),
-                "click_count": int(row.get("click_count", 0))
+                "replied": replied,
+                "reply_status": "replied" if replied else str(reply_status or "pending"),
+                "engagement_score": float(row.get("engagement_score", 0.0) or 0.0),
+                "click_count": int(row.get("click_count", 0) or 0)
             }
             emails_list.append(email)
         
